@@ -22,6 +22,7 @@ final class TcbTestState
     public static array $actions = [];
     public static array $privacyContent = [];
     public static array $notices = [];
+    public static array $textDomains = [];
     public static bool $networkAdmin = false;
 
     public static function reset(): void
@@ -34,7 +35,7 @@ final class TcbTestState
         self::$recipients = ['admin@example.com'];
         self::$home = 'https://shop.example.com';
         self::$screen = null;
-        self::$actions = self::$privacyContent = self::$notices = [];
+        self::$actions = self::$privacyContent = self::$notices = self::$textDomains = [];
         self::$networkAdmin = false;
     }
 }
@@ -73,6 +74,10 @@ function esc_html__(string $value, string $domain = ''): string { return esc_htm
 function esc_url(string $value): string { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
 function admin_url(string $path = ''): string { return home_url('/wp-admin/' . $path); }
 function plugin_basename(string $file): string { return basename(dirname($file)) . '/' . basename($file); }
+function load_plugin_textdomain(string $domain, string|false $deprecated = false, string|false $path = false): bool {
+    TcbTestState::$textDomains[$domain] = $path;
+    return true;
+}
 function current_user_can(string $capability): bool { return TcbTestState::$current !== null && user_can(TcbTestState::$current, $capability); }
 function get_current_screen(): ?WP_Screen { return TcbTestState::$screen; }
 function is_network_admin(): bool { return TcbTestState::$networkAdmin; }

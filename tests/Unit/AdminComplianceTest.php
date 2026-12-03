@@ -58,20 +58,20 @@ final class AdminComplianceTest extends TestCase
         $this->administrator();
         $result = $controller->pluginLinks($links);
         self::assertCount(2, $result);
-        self::assertStringContainsString('page=' . Settings::PAGE_SLUG, $result[0]);
+        self::assertStringContainsString('/wp-admin/admin.php?page=' . Settings::PAGE_SLUG, $result[0]);
         self::assertSame('Existing link', $result[1]);
     }
 
     public function testDependencyNoticesAreLimitedToRelevantScreens(): void
     {
-        foreach (['plugins', 'plugins-network', 'settings_page_' . Settings::PAGE_SLUG] as $screen) {
+        foreach (['plugins', 'plugins-network', 'toplevel_page_' . Settings::PAGE_SLUG] as $screen) {
             $this->administrator($screen);
             $notice = $this->notice('dependencyNotice');
             self::assertStringContainsString('notice-error is-dismissible', $notice);
             self::assertStringContainsString('Activate WooCommerce', $notice);
         }
 
-        foreach (['dashboard', 'edit-post', 'upload', 'woocommerce_page_wc-orders'] as $screen) {
+        foreach (['dashboard', 'edit-post', 'upload', 'woocommerce_page_wc-orders', 'settings_page_' . Settings::PAGE_SLUG] as $screen) {
             $this->administrator($screen);
             self::assertSame('', $this->notice('dependencyNotice'));
         }
@@ -96,6 +96,16 @@ final class AdminComplianceTest extends TestCase
         $callback = [Plugin::class, 'dependencyNotice'];
         self::assertNotFalse(has_action('admin_notices', $callback));
         self::assertNotFalse(has_action('network_admin_notices', $callback));
+    }
+
+    public function testBootRegistersBundledTranslations(): void
+    {
+        Plugin::boot();
+        $pluginFile = \Talistech\CheckoutBlocker\TCB_PLUGIN_FILE;
+        self::assertSame(
+            dirname(plugin_basename($pluginFile)) . '/languages',
+            \TcbTestState::$textDomains['talistech-checkout-blocker-for-woocommerce'] ?? null
+        );
     }
 
     #[RunInSeparateProcess]

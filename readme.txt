@@ -5,7 +5,7 @@ Requires at least: 7.0
 Requires PHP: 8.1
 Requires Plugins: woocommerce
 Tested up to: 7.1
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,14 +29,14 @@ The plugin has no external API, account, tracking or telemetry dependency. Optio
 
 == Screenshots ==
 
-1. The actual settings page with email, full-name and billing-address rules, a custom checkout notice and optional account controls. All entered rules are synthetic demo data.
+1. The Checkout Blocker screen and its own WordPress sidebar menu, with fictitious email, full-name and billing-address rules.
 2. A real classic WooCommerce checkout refused by an email rule, showing the custom customer notice. Customer details and the product are fictitious.
 
 == Installation ==
 
 1. Upload and activate the plugin through the WordPress Plugins screen.
 2. Make sure WooCommerce 10.9 or newer is active.
-3. Open Settings > Talistech Checkout Blocker.
+3. Open Talistech Checkout Blocker directly from the WordPress admin sidebar.
 4. Add one rule per line and configure the customer notice.
 5. Save the settings and test checkout in a private browser window.
 
@@ -51,8 +51,8 @@ The plugin has no external API, account, tracking or telemetry dependency. Optio
 
 = Full-name rules =
 
-* `Jan Jansen` blocks one complete billing name.
-* `* De Smet` blocks any full billing name ending in De Smet.
+* `Demo Voorbeeldklant` blocks one complete billing name.
+* `* Voorbeeldklant` blocks any full billing name ending in Voorbeeldklant.
 
 Names are matched without casing, accent, or repeated-space differences, including Unicode letter casing.
 
@@ -60,11 +60,11 @@ Names are matched without casing, accent, or repeated-space differences, includi
 
 Use `street and number|postcode|country code`.
 
-* `Keringstraat 7|9506|BE` blocks one exact billing address.
-* `*laan 10|2000|BE` uses a wildcard in the street component.
-* `Keringstraat 7|*|BE` accepts any postcode for that street address.
+* `Fictieve Demostraat 7|0000|BE` blocks one exact billing address.
+* `*Demolaan 10|0000|BE` uses a wildcard in the street component.
+* `Fictieve Demostraat 7|*|BE` accepts any postcode for that street address.
 
-Use the two-letter country code stored by WooCommerce, such as BE, NL, or FR.
+The addresses above are fictitious. For a real rule, use the two-letter country code stored by WooCommerce, such as BE, NL, or FR.
 
 == Frequently Asked Questions ==
 
@@ -101,6 +101,12 @@ Visit https://www.talistech.com or report issues at https://github.com/talistech
 Use `wp talistech-cb list --type=email`, `add`, `remove`, and `destroy_sessions` to manage rules and exact-email sessions.
 
 == Changelog ==
+
+= 1.2.2 =
+
+* Move Checkout Blocker to its own WordPress admin sidebar menu.
+* Remove section numbers and use fictitious name and address examples.
+* Bundle translations for ten locales and refresh the admin screenshot and documentation.
 
 = 1.2.1 =
 

@@ -13,6 +13,11 @@ namespace Talistech\CheckoutBlocker;
 final class Plugin {
 
 	public static function boot(): void {
+		load_plugin_textdomain(
+			'talistech-checkout-blocker-for-woocommerce',
+			false,
+			dirname( plugin_basename( TCB_PLUGIN_FILE ) ) . '/languages'
+		);
 		add_action( 'admin_init', array( self::class, 'privacyPolicy' ) );
 		if ( ! self::hasSupportedWooCommerce() ) {
 			add_action( 'admin_notices', array( self::class, 'dependencyNotice' ) );
@@ -80,7 +85,7 @@ final class Plugin {
 		$screen = get_current_screen();
 		return $screen !== null && in_array(
 			$screen->id,
-			array( 'plugins', 'plugins-network', 'settings_page_' . Settings::PAGE_SLUG ),
+			array( 'plugins', 'plugins-network', Settings::PAGE_HOOK ),
 			true
 		);
 	}

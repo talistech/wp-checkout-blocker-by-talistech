@@ -1,8 +1,8 @@
 {
   "plugin": "Talistech Checkout Blocker for WooCommerce",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "slug": "talistech-checkout-blocker-for-woocommerce",
-  "generator": "Built-in imagegen; Playwright / Chromium for real screenshots",
+  "generator": "Built-in imagegen; Chromium for real screenshots",
   "files": [
     {
       "file": "wordpress-org/icon-128x128.png",
@@ -69,12 +69,12 @@
     },
     {
       "file": "wordpress-org/screenshot-1.png",
-      "width": 1238,
-      "height": 1726,
-      "use": "Real plugin settings page with synthetic block rules",
+      "width": 1440,
+      "height": 1810,
+      "use": "Checkout Blocker screen and its top-level admin menu with fictitious block rules",
       "source": "Unretouched Chromium element screenshot from local WordPress",
-      "bytes": 267114,
-      "sha256": "84c9a9cc122553b6a8a41f8605ca27a8cfd7d2c8bc9d2afd44140cc890590263"
+      "bytes": 312609,
+      "sha256": "c1bf6593c217b36a62ce9535de42ae8a0be03de6cf3fde7af753f4d2e73f50e3"
     },
     {
       "file": "wordpress-org/screenshot-2.png",

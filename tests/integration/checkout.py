@@ -245,8 +245,11 @@ for hpos in ([] if arguments.account_checks_only else [False, True]):
 # Verify actual administrator pages, including privacy text added on admin_init.
 configure({}, True)
 admin_browser = Browser("tcb-test-admin")
-status, headers, page = admin_browser.request("/wp-admin/options-general.php?page=talistech-checkout-blocker")
+status, headers, page = admin_browser.request("/wp-admin/admin.php?page=talistech-checkout-blocker")
 assert status == 200 and "Account access" in page and "Independent extension for WooCommerce" in page
+assert 'toplevel_page_talistech-checkout-blocker' in page
+assert 'tcb-step' not in page and "Block rules" in page and "Customer experience" in page
+assert "Fictieve Demostraat 7|0000|BE" in page and "Demo Voorbeeldklant" in page
 count += 1
 status, headers, page = admin_browser.request("/wp-admin/privacy-policy-guide.php")
 assert status == 200 and "Talistech Checkout Blocker for WooCommerce" in page and "keyed IP hashes" in page

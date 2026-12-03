@@ -33,7 +33,7 @@ All checkout decisions are made server-side. Disabling JavaScript or using the C
 1. Download the latest release ZIP from the GitHub Releases page.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**.
 3. Select the ZIP, install it, and activate the plugin.
-4. Open **Settings → Talistech Checkout Blocker**.
+4. Open **Talistech Checkout Blocker** directly from the WordPress admin sidebar.
 5. Add your rules, configure the customer message, and save.
 6. Test the result in a private browser window before using the rules in production.
 
@@ -58,8 +58,8 @@ WooCommerce billing first name and last name are combined before matching.
 
 | Goal | Rule | Matches |
 | --- | --- | --- |
-| One exact name | `Jan Jansen` | The complete billing name Jan Jansen |
-| Any first name | `* De Smet` | Every full billing name ending in De Smet |
+| One exact name | `Demo Voorbeeldklant` | The complete billing name Demo Voorbeeldklant |
+| Any first name | `* Voorbeeldklant` | Every full billing name ending in Voorbeeldklant |
 
 Name matching ignores casing, accents, and repeated spaces. Wildcards use `*` and may appear anywhere in the rule.
 
@@ -73,11 +73,11 @@ street and number|postcode|country code
 
 | Goal | Rule |
 | --- | --- |
-| One exact address | `Keringstraat 7|9506|BE` |
-| Any matching street name | `*laan 10|2000|BE` |
-| Any postcode for one address | `Keringstraat 7|*|BE` |
+| One exact address | `Fictieve Demostraat 7\|0000\|BE` |
+| Any matching street name | `*Demolaan 10\|0000\|BE` |
+| Any postcode for one address | `Fictieve Demostraat 7\|*\|BE` |
 
-Use the two-letter country code stored by WooCommerce, such as `BE`, `NL`, or `FR`. Every address component must be present during checkout before an address rule can match.
+The addresses above are fictitious. For a real rule, use the two-letter country code stored by WooCommerce, such as `BE`, `NL`, or `FR`. Every address component must be present during checkout before an address rule can match.
 
 ## Behaviour options
 

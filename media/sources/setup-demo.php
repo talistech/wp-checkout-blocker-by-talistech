@@ -16,8 +16,8 @@ update_option( 'talistech_checkout_blocker_settings', array_merge(
     Talistech\CheckoutBlocker\Settings::defaults(),
     array(
         'email_rules' => "blocked@example.com\n@example.org\ntest-*@example.net",
-        'name_rules' => "Demo Customer\n* Example",
-        'address_rules' => 'Example Street 10|1000|BE',
+        'name_rules' => "Demo Voorbeeldklant\n* Voorbeeldklant",
+        'address_rules' => "Fictieve Demostraat 7|0000|BE\n*Demolaan 10|0000|BE",
         'notice_text' => 'Checkout is not available for this account. Please contact support.',
         'notify_admins' => 0,
         'force_logout' => 0,

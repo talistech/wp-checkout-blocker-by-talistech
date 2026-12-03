@@ -1,0 +1,236 @@
+msgid ""
+msgstr "Project-Id-Version: Talistech Checkout Blocker for WooCommerce 1.2.2\nLanguage: ja_JP\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Talistech Checkout Blocker for WooCommerce"
+msgstr "Talistech Checkout Blocker for WooCommerce"
+
+msgid "Block WooCommerce checkout by email, name or billing address, with full support for shortcode and block-based checkout."
+msgstr "ショートコードとブロックベースのチェックアウトを完全にサポートし、電子メール、名前、請求先住所による WooCommerce チェックアウトをブロックします。"
+
+msgid "Talistech"
+msgstr "タリステック"
+
+msgid "https://www.talistech.com"
+msgstr "https://www.talistech.com"
+
+msgid "Talistech Checkout Blocker"
+msgstr "Talistech Checkout Blocker"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "You are not allowed to do this."
+msgstr "これを行うことは許可されていません。"
+
+msgid "Independent extension for WooCommerce"
+msgstr "WooCommerce 用の独立した拡張機能"
+
+msgid "Stop selected customers from placing an order using server-side email, name or billing address rules."
+msgstr "選択された顧客がサーバー側の電子メール、名前、または請求先住所のルールを使用して注文することを停止します。"
+
+msgid "Compatibility"
+msgstr "互換性"
+
+msgid "Server-side validation"
+msgstr "サーバー側の検証"
+
+msgid "Classic + Checkout Blocks"
+msgstr "クラシック + チェックアウト ブロック"
+
+msgid "Sessions destroyed for %d user(s)."
+msgstr "%d ユーザーのセッションが破棄されました。"
+
+msgid "Block rules"
+msgstr "ブロックルール"
+
+msgid "Add one rule per line. A match in any one of the three lists blocks checkout."
+msgstr "1 行に 1 つのルールを追加します。 3 つのリストのいずれかに一致すると、チェックアウトがブロックされます。"
+
+msgid "Customer experience"
+msgstr "顧客体験"
+
+msgid "Choose what customers see and what should happen after a match."
+msgstr "顧客に表示される内容と、試合後に何が起こるかを選択します。"
+
+msgid "Changes apply to the next checkout attempt."
+msgstr "変更は次回のチェックアウト試行に適用されます。"
+
+msgid "Save settings"
+msgstr "設定を保存する"
+
+msgid "Checkout Blocker help"
+msgstr "チェックアウト ブロッカーのヘルプ"
+
+msgid "Quick start"
+msgstr "クイックスタート"
+
+msgid "Paste one or more rules into the matching list."
+msgstr "1 つ以上のルールを一致リストに貼り付けます。"
+
+msgid "Set the notice shown to blocked customers."
+msgstr "ブロックされた顧客に表示される通知を設定します。"
+
+msgid "Save, then test with a private browser window."
+msgstr "保存して、プライベート ブラウザ ウィンドウでテストします。"
+
+msgid "Rules are normalized when saved, so casing, accents and repeated spaces do not cause accidental misses."
+msgstr "ルールは保存時に正規化されるため、大文字と小文字、アクセント、スペースの繰り返しによって誤ってミスが発生することはありません。"
+
+msgid "Account access"
+msgstr "アカウントアクセス"
+
+msgid "Destroy sessions"
+msgstr "セッションを破棄する"
+
+msgid "Invalidate sessions for customers with an exact email rule. Administrators and shop managers are protected. Domain and wildcard rules are ignored."
+msgstr "正確な電子メール ルールを持つ顧客のセッションを無効にします。管理者とショップマネージャーは保護されます。ドメインとワイルドカードのルールは無視されます。"
+
+msgid "Destroy exact-email sessions"
+msgstr "完全一致メールセッションを破棄する"
+
+msgid "Blocked email addresses"
+msgstr "ブロックされたメールアドレス"
+
+msgid "Block one address, an entire domain, or an email pattern."
+msgstr "1 つのアドレス、ドメイン全体、または電子メール パターンをブロックします。"
+
+msgid "Exact email"
+msgstr "正確なメールアドレス"
+
+msgid "Entire domain"
+msgstr "ドメイン全体"
+
+msgid "Wildcard"
+msgstr "ワイルドカード"
+
+msgid "Blocked full names"
+msgstr "ブロックされたフルネーム"
+
+msgid "Match the complete billing first and last name. Accents, casing and repeated spaces are normalized."
+msgstr "請求先の姓と名が完全に一致します。アクセント、大文字と小文字、および繰り返されるスペースは正規化されます。"
+
+msgid "Exact name"
+msgstr "正確な名前"
+
+msgid "Any first name"
+msgstr "名前は何でも"
+
+msgid "Blocked billing addresses"
+msgstr "ブロックされた請求先住所"
+
+msgid "Use street and number, postcode, and two-letter country code separated by | characters."
+msgstr "番地、番号、郵便番号、および 2 文字の国コードを | で区切って使用します。文字。"
+
+msgid "Exact address"
+msgstr "正確な住所"
+
+msgid "Wildcard street"
+msgstr "ワイルドカードストリート"
+
+msgid "Customer notice"
+msgstr "お客様へのお知らせ"
+
+msgid "Shown at checkout when an order is blocked."
+msgstr "注文がブロックされた場合にチェックアウト時に表示されます。"
+
+msgid "Admin notifications"
+msgstr "管理者への通知"
+
+msgid "Email administrators with personal checkout details when a block occurs. Limited to one per IP per ten minutes and sixty per site per hour."
+msgstr "ブロックが発生した場合、個人チェックアウトの詳細を管理者に電子メールで送信します。 IP ごとに 10 分あたり 1 件、サイトあたり 1 時間あたり 60 件に制限されます。"
+
+msgid "Force logout"
+msgstr "強制ログアウト"
+
+msgid "Log out signed-in customers whose account email matches a rule. Administrators and shop managers are protected."
+msgstr "アカウントの電子メールがルールに一致するサインインしている顧客をログアウトします。管理者とショップマネージャーは保護されます。"
+
+msgid "Logout redirect"
+msgstr "ログアウトリダイレクト"
+
+msgid "Local URL used after a forced logout."
+msgstr "強制ログアウト後に使用されるローカル URL。"
+
+msgid "Examples"
+msgstr "例"
+
+msgid "email"
+msgstr "電子メール"
+
+msgid "name"
+msgstr "名前"
+
+msgid "address"
+msgstr "住所"
+
+msgid "unknown user"
+msgstr "不明なユーザー"
+
+msgid "Blocked checkout (%1$s): %2$s"
+msgstr "ブロックされたチェックアウト (%1$s): %2$s"
+
+msgid "A checkout was blocked for a user matching the blocklist."
+msgstr "ブロックリストに一致するユーザーのチェックアウトがブロックされました。"
+
+msgid "Reason: %1$s match (%2$s)"
+msgstr "理由: %1$s 一致 (%2$s)"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Account email"
+msgstr "アカウントのメールアドレス"
+
+msgid "Email"
+msgstr "電子メール"
+
+msgid "Address"
+msgstr "住所"
+
+msgid "Postcode"
+msgstr "郵便番号"
+
+msgid "Country"
+msgstr "国"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "User-Agent"
+msgstr "ユーザーエージェント"
+
+msgid "When"
+msgstr "いつ"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Site"
+msgstr "サイト"
+
+msgid "This shop uses checkout block rules containing email addresses, names or billing addresses. For signed-in customers, both account and billing email addresses are checked. Rules are kept until an administrator removes them or uninstalls the plugin."
+msgstr "このショップでは、電子メール アドレス、名前、または請求先住所を含むチェックアウト ブロック ルールを使用しています。サインインしている顧客の場合、アカウントと請求先メール アドレスの両方がチェックされます。ルールは、管理者が削除するかプラグインをアンインストールするまで保持されます。"
+
+msgid "If administrator notifications are enabled, matching checkout details (including account and billing email addresses, name, address, IP address, user agent, time and checkout URL without query parameters) are sent through this site's WordPress mail system. Mail retention is controlled by the shop and its mail provider. The plugin does not transmit data to Talistech or use an external tracking service."
+msgstr "管理者通知が有効になっている場合、一致するチェックアウトの詳細 (アカウントおよび請求先メール アドレス、名前、住所、IP アドレス、ユーザー エージェント、時間、クエリ パラメーターなしのチェックアウト URL を含む) が、このサイトの WordPress メール システムを通じて送信されます。メールの保存はショップとそのメールプロバイダーによって管理されます。このプラグインは Talistech にデータを送信したり、外部追跡サービスを使用したりしません。"
+
+msgid "Notification limits store keyed IP hashes with a ten-minute validity and an hourly counter. Expired hashes are pruned on the next notification attempt, and all limiter data is removed when the plugin is uninstalled. Adapt this text to the shop's actual purpose, retention periods and privacy practices."
+msgstr "通知制限には、10 分間の有効期間と 1 時間ごとのカウンターを持つキー付き IP ハッシュが保存されます。期限切れのハッシュは次回の通知試行時に削除され、プラグインがアンインストールされるときにすべてのリミッター データが削除されます。このテキストをショップの実際の目的、保存期間、プライバシー慣行に合わせて修正してください。"
+
+msgid "Talistech Checkout Blocker for WooCommerce is currently inactive. Activate WooCommerce 10.9 or newer to enable checkout blocking."
+msgstr "WooCommerce 用 Talistech Checkout Blocker は現在非アクティブです。チェックアウトのブロックを有効にするには、WooCommerce 10.9 以降をアクティブ化します。"
+
+msgid "The legacy Talistech BV Checkout Blocker is active. Deactivate it before using this plugin to avoid duplicate checkout validation."
+msgstr "従来の Talistech BV チェックアウト ブロッカーはアクティブです。チェックアウト検証の重複を避けるために、このプラグインを使用する前に無効にしてください。"
+
+msgid "Checkout is not available for this account. Please contact support."
+msgstr "このアカウントではチェックアウトを利用できません。サポートにお問い合わせください。"
+
+msgid "Some invalid %1$s rules were skipped: %2$s"
+msgstr "一部の無効な %1$s ルールがスキップされました: %2$s"
+
+msgid "Deactivate the older Talistech Checkout Blocker installation before activating this version. Your settings are retained."
+msgstr "このバージョンをアクティブ化する前に、古い Talistech Checkout Blocker インストールを非アクティブ化してください。設定は保持されます。"
+
+msgid "Another Talistech Checkout Blocker installation is already loaded. Deactivate the older installation before using this one. Existing settings are retained."
+msgstr "別の Talistech Checkout Blocker インストールがすでにロードされています。これを使用する前に、古いインストールを非アクティブ化してください。既存の設定は保持されます。"

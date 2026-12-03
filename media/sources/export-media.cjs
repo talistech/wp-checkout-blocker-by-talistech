@@ -26,7 +26,7 @@ async function main() {
     manifest.push({ file, width, height, use, source: 'imagegen artwork, resampled to required export dimensions' });
   }
   for (const [file, use] of [
-    ['wordpress-org/screenshot-1.png', 'Real plugin settings page with synthetic block rules'],
+    ['wordpress-org/screenshot-1.png', 'Checkout Blocker screen and its top-level admin menu with fictitious block rules'],
     ['wordpress-org/screenshot-2.png', 'Real classic checkout refused for blocked@example.com'],
   ]) {
     const m = await sharp(path.join(media, file)).metadata();
@@ -42,8 +42,8 @@ async function main() {
     item.sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
   }
   await fs.writeFile(path.join(media, 'manifest.json'), JSON.stringify({
-    plugin: 'Talistech Checkout Blocker for WooCommerce', version: '1.2.1',
-    slug: 'talistech-checkout-blocker-for-woocommerce', generator: 'Built-in imagegen; Playwright / Chromium for real screenshots',
+    plugin: 'Talistech Checkout Blocker for WooCommerce', version: require('../../package.json').version,
+    slug: 'talistech-checkout-blocker-for-woocommerce', generator: 'Built-in imagegen; Chromium for real screenshots',
     files: manifest,
   }, null, 2) + '\n');
   console.log(`Verified ${manifest.length} PNG deliverables: exact dimensions, PNG integrity and WordPress.org size limits.`);

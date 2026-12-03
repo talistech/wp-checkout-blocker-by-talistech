@@ -15,6 +15,8 @@ final class Settings {
 	public const OPTION_KEY   = 'talistech_checkout_blocker_settings';
 	public const OPTION_GROUP = 'talistech_checkout_blocker';
 	public const PAGE_SLUG    = 'talistech-checkout-blocker';
+	public const PAGE_HOOK    = 'toplevel_page_' . self::PAGE_SLUG;
+	public const ADMIN_PATH   = 'admin.php?page=' . self::PAGE_SLUG;
 
 	/**
 	 * Return safe settings defaults.

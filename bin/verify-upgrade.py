@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 import io
 import json
+import re
 import shutil
 import subprocess
 import tarfile
@@ -11,6 +12,7 @@ import tarfile
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTORY = ROOT / "verification/resubmission-package"
 SLUG = "talistech-checkout-blocker-for-woocommerce"
+current_version = re.search(r"\* Version: ([\d.]+)", (ROOT / f"{SLUG}.php").read_text()).group(1)
 ENV = str(ROOT / "node_modules/.bin/wp-env")
 release = ROOT / "dist" / f"{SLUG}.zip"
 assert (DIRECTORY / ".wp-env.json").exists(), "Run full package verification first"
@@ -68,12 +70,12 @@ for version, commit, slug in historical:
     setting_check(version)
     run("eval", "deactivate_plugins(" + json.dumps(all_files) + ");")
     run("plugin", "activate", SLUG)
-    setting_check("1.2.1")
+    setting_check(current_version)
     assert (DIRECTORY / slug).resolve().parent == DIRECTORY.resolve()
     shutil.rmtree(DIRECTORY / slug)
-    setting_check("1.2.1")
-    results.append({"from": version, "to": "1.2.1", "old_slug": slug, "settings_retained": True, "duplicate_activation_rejected": True, "duplicate_load_safe": True, "passed": True})
-    print(f"Migration {version} -> 1.2.1: settings retained; duplicate activation rejected; old folder removed without uninstall.", flush=True)
+    setting_check(current_version)
+    results.append({"from": version, "to": current_version, "old_slug": slug, "settings_retained": True, "duplicate_activation_rejected": True, "duplicate_load_safe": True, "passed": True})
+    print(f"Migration {version} -> {current_version}: settings retained; duplicate activation rejected; old folder removed without uninstall.", flush=True)
 (DIRECTORY / "upgrade.json").write_text(json.dumps(results, indent=2) + "\n")
 
 # Restore the package configuration after removing disposable historical copies.

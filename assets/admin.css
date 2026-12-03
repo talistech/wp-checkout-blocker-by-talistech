@@ -119,9 +119,6 @@
 }
 
 .tcb-card__header {
-    display: flex;
-    gap: 15px;
-    align-items: flex-start;
     padding: 23px 26px 19px;
     border-bottom: 1px solid #e7ebef;
     background: #fbfcfc;
@@ -139,21 +136,6 @@
     margin: 5px 0 0;
     color: var(--tcb-muted);
     line-height: 1.5;
-}
-
-.tcb-step {
-    display: grid;
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    border: 1px solid #a8d8cf;
-    border-radius: 9px;
-    background: #eaf6f3;
-    color: var(--tcb-accent-dark);
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: 0.06em;
 }
 
 .tcb-form-table {

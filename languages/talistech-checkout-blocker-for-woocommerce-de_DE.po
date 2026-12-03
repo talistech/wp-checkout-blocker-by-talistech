@@ -1,0 +1,236 @@
+msgid ""
+msgstr "Project-Id-Version: Talistech Checkout Blocker for WooCommerce 1.2.2\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Talistech Checkout Blocker for WooCommerce"
+msgstr "Talistech Checkout Blocker for WooCommerce"
+
+msgid "Block WooCommerce checkout by email, name or billing address, with full support for shortcode and block-based checkout."
+msgstr "Blockieren Sie den WooCommerce-Checkout per E-Mail, Name oder Rechnungsadresse, mit voller Unterstützung für Shortcode und blockbasierten Checkout."
+
+msgid "Talistech"
+msgstr "Talistech"
+
+msgid "https://www.talistech.com"
+msgstr "https://www.talistech.com"
+
+msgid "Talistech Checkout Blocker"
+msgstr "Talistech Checkout Blocker"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "You are not allowed to do this."
+msgstr "Dies ist Ihnen nicht gestattet."
+
+msgid "Independent extension for WooCommerce"
+msgstr "Unabhängige Erweiterung für WooCommerce"
+
+msgid "Stop selected customers from placing an order using server-side email, name or billing address rules."
+msgstr "Verhindern Sie, dass ausgewählte Kunden mithilfe serverseitiger E-Mail-, Namens- oder Rechnungsadressenregeln eine Bestellung aufgeben."
+
+msgid "Compatibility"
+msgstr "Kompatibilität"
+
+msgid "Server-side validation"
+msgstr "Serverseitige Validierung"
+
+msgid "Classic + Checkout Blocks"
+msgstr "Classic + Checkout-Blöcke"
+
+msgid "Sessions destroyed for %d user(s)."
+msgstr "Sitzungen für %d-Benutzer zerstört."
+
+msgid "Block rules"
+msgstr "Blockregeln"
+
+msgid "Add one rule per line. A match in any one of the three lists blocks checkout."
+msgstr "Fügen Sie eine Regel pro Zeile hinzu. Eine Übereinstimmung in einer der drei Listen blockiert den Checkout."
+
+msgid "Customer experience"
+msgstr "Kundenerlebnis"
+
+msgid "Choose what customers see and what should happen after a match."
+msgstr "Wählen Sie, was Kunden sehen und was nach einem Spiel passieren soll."
+
+msgid "Changes apply to the next checkout attempt."
+msgstr "Änderungen gelten ab dem nächsten Checkout-Versuch."
+
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+msgid "Checkout Blocker help"
+msgstr "Hilfe zum Checkout-Blocker"
+
+msgid "Quick start"
+msgstr "Schnellstart"
+
+msgid "Paste one or more rules into the matching list."
+msgstr "Fügen Sie eine oder mehrere Regeln in die Übereinstimmungsliste ein."
+
+msgid "Set the notice shown to blocked customers."
+msgstr "Legen Sie den Hinweis fest, der blockierten Kunden angezeigt wird."
+
+msgid "Save, then test with a private browser window."
+msgstr "Speichern und dann mit einem privaten Browserfenster testen."
+
+msgid "Rules are normalized when saved, so casing, accents and repeated spaces do not cause accidental misses."
+msgstr "Regeln werden beim Speichern normalisiert, sodass Groß- und Kleinschreibung, Akzente und wiederholte Leerzeichen nicht zu versehentlichen Fehlern führen."
+
+msgid "Account access"
+msgstr "Kontozugriff"
+
+msgid "Destroy sessions"
+msgstr "Sitzungen zerstören"
+
+msgid "Invalidate sessions for customers with an exact email rule. Administrators and shop managers are protected. Domain and wildcard rules are ignored."
+msgstr "Machen Sie Sitzungen für Kunden mit einer genauen E-Mail-Regel ungültig. Administratoren und Shop-Manager sind geschützt. Domänen- und Platzhalterregeln werden ignoriert."
+
+msgid "Destroy exact-email sessions"
+msgstr "Zerstören Sie Sitzungen mit genauen E-Mail-Adressen"
+
+msgid "Blocked email addresses"
+msgstr "Blockierte E-Mail-Adressen"
+
+msgid "Block one address, an entire domain, or an email pattern."
+msgstr "Blockieren Sie eine Adresse, eine ganze Domain oder ein E-Mail-Muster."
+
+msgid "Exact email"
+msgstr "Genaue E-Mail"
+
+msgid "Entire domain"
+msgstr "Gesamte Domain"
+
+msgid "Wildcard"
+msgstr "Platzhalter"
+
+msgid "Blocked full names"
+msgstr "Vollständige Namen blockiert"
+
+msgid "Match the complete billing first and last name. Accents, casing and repeated spaces are normalized."
+msgstr "Passen Sie den vollständigen Vor- und Nachnamen der Rechnung an. Akzente, Groß- und Kleinschreibung und wiederholte Leerzeichen werden normalisiert."
+
+msgid "Exact name"
+msgstr "Genauer Name"
+
+msgid "Any first name"
+msgstr "Irgendein Vorname"
+
+msgid "Blocked billing addresses"
+msgstr "Rechnungsadressen gesperrt"
+
+msgid "Use street and number, postcode, and two-letter country code separated by | characters."
+msgstr "Verwenden Sie Straße und Hausnummer, Postleitzahl und zweibuchstabige Ländervorwahl, getrennt durch | Charaktere."
+
+msgid "Exact address"
+msgstr "Genaue Adresse"
+
+msgid "Wildcard street"
+msgstr "Wildcard-Straße"
+
+msgid "Customer notice"
+msgstr "Kundenhinweis"
+
+msgid "Shown at checkout when an order is blocked."
+msgstr "Wird an der Kasse angezeigt, wenn eine Bestellung gesperrt ist."
+
+msgid "Admin notifications"
+msgstr "Admin-Benachrichtigungen"
+
+msgid "Email administrators with personal checkout details when a block occurs. Limited to one per IP per ten minutes and sixty per site per hour."
+msgstr "E-Mail-Administratoren mit persönlichen Checkout-Details, wenn eine Sperre auftritt. Begrenzt auf eine pro IP pro zehn Minuten und sechzig pro Standort und Stunde."
+
+msgid "Force logout"
+msgstr "Abmelden erzwingen"
+
+msgid "Log out signed-in customers whose account email matches a rule. Administrators and shop managers are protected."
+msgstr "Melden Sie angemeldete Kunden ab, deren Konto-E-Mail-Adresse einer Regel entspricht. Administratoren und Shop-Manager sind geschützt."
+
+msgid "Logout redirect"
+msgstr "Abmeldeumleitung"
+
+msgid "Local URL used after a forced logout."
+msgstr "Lokale URL, die nach einer erzwungenen Abmeldung verwendet wird."
+
+msgid "Examples"
+msgstr "Beispiele"
+
+msgid "email"
+msgstr "E-Mail"
+
+msgid "name"
+msgstr "Name"
+
+msgid "address"
+msgstr "Adresse"
+
+msgid "unknown user"
+msgstr "unbekannter Benutzer"
+
+msgid "Blocked checkout (%1$s): %2$s"
+msgstr "Gesperrter Checkout (%1$s): %2$s"
+
+msgid "A checkout was blocked for a user matching the blocklist."
+msgstr "Für einen Benutzer, der mit der Sperrliste übereinstimmt, wurde ein Checkout blockiert."
+
+msgid "Reason: %1$s match (%2$s)"
+msgstr "Grund: %1$s-Übereinstimmung (%2$s)"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Account email"
+msgstr "E-Mail-Adresse des Kontos"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Postcode"
+msgstr "Postleitzahl"
+
+msgid "Country"
+msgstr "Land"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "User-Agent"
+msgstr "Benutzeragent"
+
+msgid "When"
+msgstr "Wann"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Site"
+msgstr "Website"
+
+msgid "This shop uses checkout block rules containing email addresses, names or billing addresses. For signed-in customers, both account and billing email addresses are checked. Rules are kept until an administrator removes them or uninstalls the plugin."
+msgstr "Dieser Shop verwendet Checkout-Blockierungsregeln, die E-Mail-Adressen, Namen oder Rechnungsadressen enthalten. Bei angemeldeten Kunden werden sowohl die Konto- als auch die Rechnungs-E-Mail-Adresse überprüft. Regeln bleiben erhalten, bis ein Administrator sie entfernt oder das Plugin deinstalliert."
+
+msgid "If administrator notifications are enabled, matching checkout details (including account and billing email addresses, name, address, IP address, user agent, time and checkout URL without query parameters) are sent through this site's WordPress mail system. Mail retention is controlled by the shop and its mail provider. The plugin does not transmit data to Talistech or use an external tracking service."
+msgstr "Wenn Administratorbenachrichtigungen aktiviert sind, werden übereinstimmende Checkout-Details (einschließlich Konto- und Rechnungs-E-Mail-Adressen, Name, Adresse, IP-Adresse, Benutzeragent, Uhrzeit und Checkout-URL ohne Abfrageparameter) über das WordPress-Mailsystem dieser Website gesendet. Die E-Mail-Aufbewahrung wird vom Shop und seinem E-Mail-Anbieter kontrolliert. Das Plugin übermittelt keine Daten an Talistech und nutzt keinen externen Trackingdienst."
+
+msgid "Notification limits store keyed IP hashes with a ten-minute validity and an hourly counter. Expired hashes are pruned on the next notification attempt, and all limiter data is removed when the plugin is uninstalled. Adapt this text to the shop's actual purpose, retention periods and privacy practices."
+msgstr "Benachrichtigungslimits speichern verschlüsselte IP-Hashes mit einer Gültigkeit von zehn Minuten und einem Stundenzähler. Abgelaufene Hashes werden beim nächsten Benachrichtigungsversuch bereinigt und alle Begrenzerdaten werden entfernt, wenn das Plugin deinstalliert wird. Passen Sie diesen Text an den eigentlichen Zweck des Shops, die Aufbewahrungsfristen und die Datenschutzpraktiken an."
+
+msgid "Talistech Checkout Blocker for WooCommerce is currently inactive. Activate WooCommerce 10.9 or newer to enable checkout blocking."
+msgstr "Der Talistech Checkout Blocker für WooCommerce ist derzeit inaktiv. Aktivieren Sie WooCommerce 10.9 oder neuer, um die Checkout-Blockierung zu aktivieren."
+
+msgid "The legacy Talistech BV Checkout Blocker is active. Deactivate it before using this plugin to avoid duplicate checkout validation."
+msgstr "Der alte Talistech BV Checkout Blocker ist aktiv. Deaktivieren Sie es, bevor Sie dieses Plugin verwenden, um eine doppelte Checkout-Validierung zu vermeiden."
+
+msgid "Checkout is not available for this account. Please contact support."
+msgstr "Der Checkout ist für dieses Konto nicht verfügbar. Bitte wenden Sie sich an den Support."
+
+msgid "Some invalid %1$s rules were skipped: %2$s"
+msgstr "Einige ungültige %1$s-Regeln wurden übersprungen: %2$s"
+
+msgid "Deactivate the older Talistech Checkout Blocker installation before activating this version. Your settings are retained."
+msgstr "Deaktivieren Sie die ältere Talistech Checkout Blocker-Installation, bevor Sie diese Version aktivieren. Ihre Einstellungen bleiben erhalten."
+
+msgid "Another Talistech Checkout Blocker installation is already loaded. Deactivate the older installation before using this one. Existing settings are retained."
+msgstr "Eine weitere Talistech Checkout Blocker-Installation ist bereits geladen. Deaktivieren Sie die ältere Installation, bevor Sie diese verwenden. Vorhandene Einstellungen bleiben erhalten."

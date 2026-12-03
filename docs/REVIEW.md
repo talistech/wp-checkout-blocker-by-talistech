@@ -28,7 +28,7 @@ Review date: 2026-10-12. Identity: **Talistech Checkout Blocker for WooCommerce*
 
 ## Implemented identity and compatibility
 
-The main file is `talistech-checkout-blocker-for-woocommerce.php`; the plugin header/readme title and all shipped gettext domains match the final values. `Domain Path` remains `/languages`, where the regenerated matching POT resides. WordPress handles plugin-directory translations; there is no obsolete `load_plugin_textdomain()` call.
+The main file is `talistech-checkout-blocker-for-woocommerce.php`; the plugin header/readme title and all shipped gettext domains match the final values. `Domain Path` remains `/languages`, where the matching POT and bundled locale catalogs reside. The plugin registers this directory with `load_plugin_textdomain()` so bundled translations load for each site locale.
 
 Namespaces, class names, `TCB_*` constant names, option/meta keys, public hooks, session action/nonces, admin page slug and `wp talistech-cb` commands are preserved. The existing CSS handle remains valid and does not depend on the previous directory slug. Its URL derives from the current plugin constant. The WooCommerce logger source now uses the new slug.
 

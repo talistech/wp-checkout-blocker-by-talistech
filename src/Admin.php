@@ -28,17 +28,19 @@ final class Admin {
 	}
 
 	public function addMenu(): void {
-		add_options_page(
+		add_menu_page(
 			__( 'Talistech Checkout Blocker', 'talistech-checkout-blocker-for-woocommerce' ),
 			__( 'Talistech Checkout Blocker', 'talistech-checkout-blocker-for-woocommerce' ),
 			'manage_options',
 			Settings::PAGE_SLUG,
-			array( $this, 'renderPage' )
+			array( $this, 'renderPage' ),
+			'dashicons-shield',
+			56
 		);
 	}
 
 	public function enqueueAssets( string $hookSuffix ): void {
-		if ( $hookSuffix !== 'settings_page_' . Settings::PAGE_SLUG ) {
+		if ( $hookSuffix !== Settings::PAGE_HOOK ) {
 			return;
 		}
 
@@ -63,7 +65,7 @@ final class Admin {
 
 		array_unshift(
 			$links,
-			'<a href="' . esc_url( admin_url( 'options-general.php?page=' . Settings::PAGE_SLUG ) ) . '">' .
+			'<a href="' . esc_url( admin_url( Settings::ADMIN_PATH ) ) . '">' .
 			esc_html__( 'Settings', 'talistech-checkout-blocker-for-woocommerce' ) . '</a>'
 		);
 		return $links;
@@ -78,11 +80,10 @@ final class Admin {
 		$count = $this->sessions->destroyExactEmailSessions();
 		$url   = add_query_arg(
 			array(
-				'page'               => Settings::PAGE_SLUG,
 				'sessions_destroyed' => $count,
 				'_tcb_result_nonce'  => wp_create_nonce( 'talistech_checkout_blocker_session_result' ),
 			),
-			admin_url( 'options-general.php' )
+			admin_url( Settings::ADMIN_PATH )
 		);
 		wp_safe_redirect( $url );
 		exit;
@@ -133,11 +134,8 @@ final class Admin {
 
 						<section class="tcb-card" aria-labelledby="tcb-rules-title">
 							<div class="tcb-card__header">
-								<span class="tcb-step" aria-hidden="true">01</span>
-								<div>
-									<h2 id="tcb-rules-title"><?php esc_html_e( 'Block rules', 'talistech-checkout-blocker-for-woocommerce' ); ?></h2>
-									<p><?php esc_html_e( 'Add one rule per line. A match in any one of the three lists blocks checkout.', 'talistech-checkout-blocker-for-woocommerce' ); ?></p>
-								</div>
+								<h2 id="tcb-rules-title"><?php esc_html_e( 'Block rules', 'talistech-checkout-blocker-for-woocommerce' ); ?></h2>
+								<p><?php esc_html_e( 'Add one rule per line. A match in any one of the three lists blocks checkout.', 'talistech-checkout-blocker-for-woocommerce' ); ?></p>
 							</div>
 							<table class="form-table tcb-form-table" role="presentation">
 								<?php do_settings_fields( Settings::PAGE_SLUG, self::RULES_SECTION ); ?>
@@ -146,11 +144,8 @@ final class Admin {
 
 						<section class="tcb-card" aria-labelledby="tcb-behavior-title">
 							<div class="tcb-card__header">
-								<span class="tcb-step" aria-hidden="true">02</span>
-								<div>
-									<h2 id="tcb-behavior-title"><?php esc_html_e( 'Customer experience', 'talistech-checkout-blocker-for-woocommerce' ); ?></h2>
-									<p><?php esc_html_e( 'Choose what customers see and what should happen after a match.', 'talistech-checkout-blocker-for-woocommerce' ); ?></p>
-								</div>
+								<h2 id="tcb-behavior-title"><?php esc_html_e( 'Customer experience', 'talistech-checkout-blocker-for-woocommerce' ); ?></h2>
+								<p><?php esc_html_e( 'Choose what customers see and what should happen after a match.', 'talistech-checkout-blocker-for-woocommerce' ); ?></p>
 							</div>
 							<table class="form-table tcb-form-table" role="presentation">
 								<?php do_settings_fields( Settings::PAGE_SLUG, self::BEHAVIOR_SECTION ); ?>
@@ -209,8 +204,8 @@ final class Admin {
 			__( 'Blocked full names', 'talistech-checkout-blocker-for-woocommerce' ),
 			__( 'Match the complete billing first and last name. Accents, casing and repeated spaces are normalized.', 'talistech-checkout-blocker-for-woocommerce' ),
 			array(
-				array( __( 'Exact name', 'talistech-checkout-blocker-for-woocommerce' ), 'Jan Jansen' ),
-				array( __( 'Any first name', 'talistech-checkout-blocker-for-woocommerce' ), '* De Smet' ),
+				array( __( 'Exact name', 'talistech-checkout-blocker-for-woocommerce' ), 'Demo Voorbeeldklant' ),
+				array( __( 'Any first name', 'talistech-checkout-blocker-for-woocommerce' ), '* Voorbeeldklant' ),
 			)
 		);
 		self::addTextAreaField(
@@ -218,8 +213,8 @@ final class Admin {
 			__( 'Blocked billing addresses', 'talistech-checkout-blocker-for-woocommerce' ),
 			__( 'Use street and number, postcode, and two-letter country code separated by | characters.', 'talistech-checkout-blocker-for-woocommerce' ),
 			array(
-				array( __( 'Exact address', 'talistech-checkout-blocker-for-woocommerce' ), 'Keringstraat 7|9506|BE' ),
-				array( __( 'Wildcard street', 'talistech-checkout-blocker-for-woocommerce' ), '*laan 10|2000|BE' ),
+				array( __( 'Exact address', 'talistech-checkout-blocker-for-woocommerce' ), 'Fictieve Demostraat 7|0000|BE' ),
+				array( __( 'Wildcard street', 'talistech-checkout-blocker-for-woocommerce' ), '*Demolaan 10|0000|BE' ),
 			)
 		);
 

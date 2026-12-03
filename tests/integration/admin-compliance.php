@@ -41,7 +41,7 @@ try {
     $check(!str_contains($html, '<script') && !str_contains($html, '<img'), 'No executable rule markup reaches the real settings error renderer');
 
     $missingDependency = !defined('WC_VERSION') || version_compare((string) WC_VERSION, '10.9', '<');
-    foreach (['plugins', 'plugins-network', 'settings_page_' . Settings::PAGE_SLUG] as $screen) {
+    foreach (['plugins', 'plugins-network', Settings::PAGE_HOOK] as $screen) {
         set_current_screen($screen);
         $html = $render([Plugin::class, 'dependencyNotice']);
         $check($missingDependency ? str_contains($html, 'notice-error is-dismissible') : $html === '', 'Dependency notice is contextual or disappears when resolved on ' . $screen);
@@ -65,7 +65,7 @@ try {
         class TcbLegacyComplianceFixture {}
     }
     class_alias(TcbLegacyComplianceFixture::class, 'Talistech_Checkout_Blocker');
-    foreach (['plugins', 'plugins-network', 'settings_page_' . Settings::PAGE_SLUG] as $screen) {
+    foreach (['plugins', 'plugins-network', Settings::PAGE_HOOK] as $screen) {
         set_current_screen($screen);
         $html = $render([Plugin::class, 'legacyConflictNotice']);
         $check(str_contains($html, 'notice-warning is-dismissible') && str_contains($html, 'Deactivate it'), 'Legacy conflict notice is actionable and dismissible on ' . $screen);

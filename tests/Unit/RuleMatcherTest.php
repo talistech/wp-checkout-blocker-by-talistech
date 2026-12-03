@@ -54,11 +54,11 @@ final class RuleMatcherTest extends TestCase
 
     public function testAddressesUseNormalizedThreePartKeys(): void
     {
-        $matcher = new RuleMatcher(['address_rules' => 'Keringstraat 7|9506|BE']);
+        $matcher = new RuleMatcher(['address_rules' => 'Fictieve Demostraat 7|0000|BE']);
 
         self::assertNotNull($matcher->match([
-            'address_1' => 'Keringstraat   7',
-            'postcode' => '950 6',
+            'address_1' => 'Fictieve Demostraat   7',
+            'postcode' => '000 0',
             'country' => 'be',
         ]));
     }
@@ -67,7 +67,7 @@ final class RuleMatcherTest extends TestCase
     {
         $matcher = new RuleMatcher([
             'name_rules' => '* de smet',
-            'address_rules' => '*laan 10|2000|BE',
+            'address_rules' => '*Demolaan 10|0000|BE',
         ]);
 
         self::assertNotNull($matcher->match([
@@ -75,8 +75,8 @@ final class RuleMatcherTest extends TestCase
             'last_name' => 'De Smet',
         ]));
         self::assertNotNull($matcher->match([
-            'address_1' => 'Kerklaan 10',
-            'postcode' => '2000',
+            'address_1' => 'Fictieve Demolaan 10',
+            'postcode' => '0000',
             'country' => 'BE',
         ]));
     }
@@ -123,13 +123,13 @@ final class RuleMatcherTest extends TestCase
     public function testDocumentedWildcardExamplesMatch(): void
     {
         $emailMatcher = new RuleMatcher(['email_rules' => "test-*@example.net\n*@*.example.com"]);
-        $addressMatcher = new RuleMatcher(['address_rules' => 'Keringstraat 7|*|BE']);
+        $addressMatcher = new RuleMatcher(['address_rules' => 'Fictieve Demostraat 7|*|BE']);
 
         self::assertNotNull($emailMatcher->match(['email' => 'test-123@example.net']));
         self::assertNotNull($emailMatcher->match(['email' => 'user@shop.example.com']));
         self::assertNotNull($addressMatcher->match([
-            'address_1' => 'Keringstraat 7',
-            'postcode' => '9506',
+            'address_1' => 'Fictieve Demostraat 7',
+            'postcode' => '0000',
             'country' => 'BE',
         ]));
     }
@@ -138,7 +138,7 @@ final class RuleMatcherTest extends TestCase
     {
         self::assertSame('blocked@example.com', Settings::normalizeRule('BLOCKED@EXAMPLE.COM', 'email_rules'));
         self::assertSame('jose de smet', Settings::normalizeRule('José  De Smet', 'name_rules'));
-        self::assertSame('keringstraat 7|9506|be', Settings::normalizeRule('Keringstraat 7 | 950 6 | BE', 'address_rules'));
+        self::assertSame('fictieve demostraat 7|0000|be', Settings::normalizeRule('Fictieve Demostraat 7 | 000 0 | BE', 'address_rules'));
         self::assertNull(Settings::normalizeRule('invalid', 'address_rules'));
     }
 
