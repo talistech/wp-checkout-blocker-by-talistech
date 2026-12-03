@@ -144,6 +144,8 @@ npm run env:stop
 
 The isolated environment uses port 8894; the version matrix uses 8896–8898 and package verification uses 8895. Development dependencies are pinned in lockfiles, with overrides for security fixes. A documented postinstall patch switches wp-env 11.16 to the supported simple-git 4 named factory; it affects development tooling only. See [release verification](docs/VERIFICATION.md) for the compatibility matrix and [WordPress.org publication](docs/PUBLISHING.md) for submission instructions. Build output is `dist/talistech-checkout-blocker-for-woocommerce.zip`. Builds use an explicit runtime-file allowlist and fixed ZIP metadata for reproducible results.
 
+For a Plugin Check report without the integration suite, run `npm run build` followed by `npm run check:plugin -- --check-only`. This checks the actual extracted ZIP, not the repository with its tests, old packages and media archives.
+
 The coding rules retain existing callback names, PSR-4 file paths and comparison style and do not require redundant function comments on typed methods. WordPress escaping, sanitization, nonce, database and internationalization checks remain enabled.
 
 ## Lifecycle

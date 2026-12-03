@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/wordpress-stubs.php';
 define('Talistech\\CheckoutBlocker\\TCB_PLUGIN_FILE', dirname(__DIR__) . '/talistech-checkout-blocker-for-woocommerce.php');
-define('Talistech\\CheckoutBlocker\\TCB_VERSION', '1.2.2');
+define('Talistech\\CheckoutBlocker\\TCB_VERSION', '1.2.3');
 require_once dirname(__DIR__) . '/src/RuleMatcher.php';
 require_once dirname(__DIR__) . '/src/Settings.php';
 require_once dirname(__DIR__) . '/src/Sessions.php';

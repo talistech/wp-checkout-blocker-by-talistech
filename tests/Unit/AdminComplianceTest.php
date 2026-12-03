@@ -98,12 +98,16 @@ final class AdminComplianceTest extends TestCase
         self::assertNotFalse(has_action('network_admin_notices', $callback));
     }
 
-    public function testBootRegistersBundledTranslations(): void
+    public function testNetworkActivationRegistersBundledTranslationsOnlyForThisPlugin(): void
     {
         Plugin::boot();
+        self::assertSame([], \TcbTestState::$textDomains);
+        Plugin::registerNetworkTranslations('/plugins/another-plugin/another-plugin.php');
+        self::assertSame([], \TcbTestState::$textDomains);
         $pluginFile = \Talistech\CheckoutBlocker\TCB_PLUGIN_FILE;
+        Plugin::registerNetworkTranslations($pluginFile);
         self::assertSame(
-            dirname(plugin_basename($pluginFile)) . '/languages',
+            dirname($pluginFile) . '/languages',
             \TcbTestState::$textDomains['talistech-checkout-blocker-for-woocommerce'] ?? null
         );
     }

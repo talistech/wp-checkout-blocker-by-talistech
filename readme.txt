@@ -5,7 +5,7 @@ Requires at least: 7.0
 Requires PHP: 8.1
 Requires Plugins: woocommerce
 Tested up to: 7.1
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,11 @@ Visit https://www.talistech.com or report issues at https://github.com/talistech
 Use `wp talistech-cb list --type=email`, `add`, `remove`, and `destroy_sessions` to manage rules and exact-email sessions.
 
 == Changelog ==
+
+= 1.2.3 =
+
+* Let WordPress load bundled translations automatically and preserve translation loading for network-active installations.
+* Fix the package-only Plugin Check workflow so it starts a clean verification environment when needed.
 
 = 1.2.2 =
 

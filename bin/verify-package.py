@@ -22,7 +22,9 @@ DIRECTORY.mkdir(parents=True, exist_ok=True)
 # Replacing an extracted directory while Docker is running leaves its bind mount
 # pointing at the removed inode. Stop this disposable environment before extraction.
 if (DIRECTORY / ".wp-env.json").exists():
-    subprocess.run([ENV, "stop"], cwd=DIRECTORY, check=True, stdout=subprocess.DEVNULL)
+    stopped = subprocess.run([ENV, "stop"], cwd=DIRECTORY, text=True, capture_output=True)
+    if stopped.returncode and "Environment not initialized." not in stopped.stderr:
+        raise RuntimeError(stopped.stdout + stopped.stderr)
 version = re.search(r"\* Version: ([\d.]+)", (ROOT / f"{SLUG}.php").read_text()).group(1)
 archive = ROOT / "dist" / f"{SLUG}-{version}.zip"
 with zipfile.ZipFile(archive) as bundle:
@@ -56,7 +58,7 @@ commands = [
 ]
 for index, command in enumerate(commands):
     is_plugin_check = index == len(commands) - 1
-    if arguments.check_only and not is_plugin_check:
+    if arguments.check_only and index > 1 and not is_plugin_check:
         continue
     log_path = DIRECTORY / ("plugin-check.log" if is_plugin_check else f"step-{index}.log")
     print(f"Package verification {index + 1}/{len(commands)}", flush=True)

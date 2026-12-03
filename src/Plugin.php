@@ -12,12 +12,17 @@ namespace Talistech\CheckoutBlocker;
 /** Register WooCommerce integration and privacy guidance. */
 final class Plugin {
 
+	public static function registerNetworkTranslations( string $pluginFile ): void {
+		if ( plugin_basename( $pluginFile ) !== plugin_basename( TCB_PLUGIN_FILE ) ) {
+			return;
+		}
+
+		// WordPress registers Domain Path for site-active plugins, but not network-active plugins.
+		global $wp_textdomain_registry;
+		$wp_textdomain_registry->set_custom_path( 'talistech-checkout-blocker-for-woocommerce', dirname( TCB_PLUGIN_FILE ) . '/languages' );
+	}
+
 	public static function boot(): void {
-		load_plugin_textdomain(
-			'talistech-checkout-blocker-for-woocommerce',
-			false,
-			dirname( plugin_basename( TCB_PLUGIN_FILE ) ) . '/languages'
-		);
 		add_action( 'admin_init', array( self::class, 'privacyPolicy' ) );
 		if ( ! self::hasSupportedWooCommerce() ) {
 			add_action( 'admin_notices', array( self::class, 'dependencyNotice' ) );

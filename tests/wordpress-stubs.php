@@ -28,6 +28,7 @@ final class TcbTestState
     public static function reset(): void
     {
         $GLOBALS['wpdb'] = new TcbTestDb();
+        $GLOBALS['wp_textdomain_registry'] = new WP_Textdomain_Registry();
         self::$options = self::$users = self::$mails = self::$destroyed = self::$errors = [];
         self::$current = null;
         self::$mailResult = true;
@@ -74,9 +75,8 @@ function esc_html__(string $value, string $domain = ''): string { return esc_htm
 function esc_url(string $value): string { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
 function admin_url(string $path = ''): string { return home_url('/wp-admin/' . $path); }
 function plugin_basename(string $file): string { return basename(dirname($file)) . '/' . basename($file); }
-function load_plugin_textdomain(string $domain, string|false $deprecated = false, string|false $path = false): bool {
-    TcbTestState::$textDomains[$domain] = $path;
-    return true;
+class WP_Textdomain_Registry {
+    public function set_custom_path(string $domain, string $path): void { TcbTestState::$textDomains[$domain] = $path; }
 }
 function current_user_can(string $capability): bool { return TcbTestState::$current !== null && user_can(TcbTestState::$current, $capability); }
 function get_current_screen(): ?WP_Screen { return TcbTestState::$screen; }
