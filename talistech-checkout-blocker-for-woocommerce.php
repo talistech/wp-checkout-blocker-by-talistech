@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talistech Checkout Blocker for WooCommerce
  * Description: Block WooCommerce checkout by email, name or billing address, with full support for shortcode and block-based checkout.
- * Version: 1.2.3
+ * Version: 1.2.4
  * Author: Talistech
  * Author URI: https://www.talistech.com
  * License: GPLv2 or later
@@ -11,7 +11,7 @@
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
  * WC requires at least: 10.9
- * WC tested up to: 11.2.1
+ * WC tested up to: 11.3.1
  * Text Domain: talistech-checkout-blocker-for-woocommerce
  * Domain Path: /languages
  *
@@ -67,7 +67,7 @@ unset( $talistechLegacyActive );
 
 const TCB_PLUGIN_FILE = __FILE__;
 const TCB_PLUGIN_DIR  = __DIR__;
-const TCB_VERSION     = '1.2.3';
+const TCB_VERSION     = '1.2.4';
 
 require_once TCB_PLUGIN_DIR . '/src/RuleMatcher.php';
 require_once TCB_PLUGIN_DIR . '/src/Settings.php';

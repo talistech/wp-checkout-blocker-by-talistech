@@ -1,6 +1,6 @@
 {
   "name": "talistech-checkout-blocker-for-woocommerce",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "scripts": {
     "env:start": "wp-env start && wp-env run cli wp plugin activate talistech-checkout-blocker-for-woocommerce",

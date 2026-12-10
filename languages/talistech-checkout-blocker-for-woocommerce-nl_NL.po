@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Talistech Checkout Blocker for WooCommerce 1.2.3\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Talistech Checkout Blocker for WooCommerce 1.2.4\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Talistech Checkout Blocker for WooCommerce"
 msgstr "Talistech Checkout Blocker for WooCommerce"

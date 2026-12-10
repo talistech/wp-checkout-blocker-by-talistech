@@ -37,9 +37,9 @@ with zipfile.ZipFile(archive) as bundle:
     assert all(Path(entry.filename).parts[0] == SLUG and '..' not in Path(entry.filename).parts for entry in bundle.infolist())
     bundle.extractall(DIRECTORY)
 config = {
-    "core": "https://wordpress.org/wordpress-7.1.3.zip",
+    "core": "https://wordpress.org/wordpress-7.2.zip",
     "phpVersion": "8.3",
-    "plugins": ["https://downloads.wordpress.org/plugin/woocommerce.11.2.1.zip", "https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip", str(DIRECTORY / SLUG)],
+    "plugins": ["https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip", "https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip", str(DIRECTORY / SLUG)],
     "port": 8895,
     "testsEnvironment": False,
     "config": {"WP_DEBUG": True, "WP_DEBUG_LOG": True, "WP_ENVIRONMENT_TYPE": "local"},

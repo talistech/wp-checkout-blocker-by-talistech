@@ -4,8 +4,8 @@ Tags: woocommerce, checkout, blocklist, email, security
 Requires at least: 7.0
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Tested up to: 7.1
-Stable tag: 1.2.3
+Tested up to: 7.2
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,10 @@ Visit https://www.talistech.com or report issues at https://github.com/talistech
 Use `wp talistech-cb list --type=email`, `add`, `remove`, and `destroy_sessions` to manage rules and exact-email sessions.
 
 == Changelog ==
+
+= 1.2.4 =
+
+* Verify compatibility with WordPress 7.2 and WooCommerce 11.3.1.
 
 = 1.2.3 =
 

@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ENV = str(ROOT / "node_modules/.bin/wp-env")
 PROFILES = [
     ("minimum", "7.0", "10.9.0", "8.1", 8896),
-    ("stable", "7.1.3", "11.2.1", "8.3", 8897),
-    ("php85", "7.1.3", "11.2.1", "8.5", 8898),
+    ("stable", "7.2", "11.3.1", "8.3", 8897),
+    ("php85", "7.2", "11.3.1", "8.5", 8898),
 ]
 
 def verify(profile):
