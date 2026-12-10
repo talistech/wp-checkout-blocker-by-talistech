@@ -142,11 +142,12 @@ for hpos in ([] if arguments.account_checks_only else [False, True]):
         for label, settings, changes, login, blocked in cases:
             configure({**settings, "notice_text": "TCB checkout blocked"}, hpos)
             status, headers, result = checkout(mode, changes, login)
+            assert isinstance(result, dict), (hpos, mode, label, status, str(result)[:800])
             if blocked:
                 assert "TCB checkout blocked" in json.dumps(result), (hpos, mode, label, status, result)
                 assert mode != "blocks" or status == 400, (status, result)
                 assert mode != "classic" or result.get("result") == "failure", result
-                assert not isinstance(result, dict) or "payment_result" not in result, result
+                assert "payment_result" not in result, result
             else:
                 assert status == 200, (hpos, mode, label, status, result)
                 if mode == "classic":
